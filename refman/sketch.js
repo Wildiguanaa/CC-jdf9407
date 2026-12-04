@@ -28,4 +28,5 @@ function draw() {
     let x= random(width);
     let y= random(height);
     
+    let point= pg.get(x,y); //https://p5js.org/reference/p5/get/ get retrieves a region or specific pixel from the canvas 
 }
