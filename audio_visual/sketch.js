@@ -46,7 +46,7 @@ function draw() {
     //lanterndrawing is background
     image(sketch,0,0,width,height);
 
-    //millis()= milliseconds since the sketch began
+    //millis()= milliseconds since the sketch
     let stung = millis() - stungtime <1455;
 
     let nearness = map(dist(mouseX,mouseY, lightx, lighty), 500, 0,0, 1, true);
