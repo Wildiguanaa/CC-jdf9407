@@ -7,3 +7,8 @@ let pg;
 function preload() {
     silhouette= loadImage("/media/silhouette_protoman.png"); //loading an image to create an object or boundary for my purpose lol https://p5js.org/reference/p5/loadImage/
 }
+
+function setup() {
+    createCanvas(650,950);
+    background(255); //255 = pure white
+}
