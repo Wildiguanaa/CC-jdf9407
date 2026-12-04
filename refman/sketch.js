@@ -11,4 +11,7 @@ function preload() {
 function setup() {
     createCanvas(650,950);
     background(255); //255 = pure white
+    pg =createGraphics(width, height);
+    pg.background(255); //https://p5js.org/reference/p5/background/
+    pg.imageMode(CENTER); //making sure images are positioned from their center point and not the top left corner of them https://p5js.org/reference/p5/imageMode/
 }
