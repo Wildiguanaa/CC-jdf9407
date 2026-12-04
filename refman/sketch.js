@@ -39,4 +39,9 @@ function draw() {
         let quote= random(quotes);
         text(quote,x,y);
     }
+
+    imageMode(CENTER);
+    blendMode(MULTIPLY);
+    image(outline, width/2,height/2, 455,700);
+    blendMode(BLEND);
 }
