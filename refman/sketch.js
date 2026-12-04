@@ -1,4 +1,4 @@
-// making some global variables
+// making a few global variables
 let silhouette;
 let outline;
 let pg;
@@ -7,14 +7,15 @@ let quotes = ["helloooo","werld"];
 
 
 //preload makes sure that my images load first before anything else can start
-function preload() {
-    silhouette= loadImage("media/silhouette_protoman.png"); //loading an image to create an object or boundary for my purpose lol https://p5js.org/reference/p5/loadImage/
-    outline= loadImage("/media/proto_man_path.png");
-}
+// function preload() {
+// }
 
-function setup() {
+async function setup() {
     createCanvas(650,950);
     background(255); //255 = pure white
+    silhouette= await loadImage("media/silhouette_protoman.png"); //loading an image to create an object or boundary for my purpose lol https://p5js.org/reference/p5/loadImage/
+    outline= await loadImage("/media/proto_man_path.png");
+    
     pg =createGraphics(width, height);
     pg.background(255); //https://p5js.org/reference/p5/background/
     pg.imageMode(CENTER); //making sure images are positioned from their center point and not the top left corner of them https://p5js.org/reference/p5/imageMode/
