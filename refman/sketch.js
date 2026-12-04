@@ -20,5 +20,7 @@ function setup() {
 }
 
 function draw() {
-
+    let x= random(width);
+    let y= random(height);
+    
 }
