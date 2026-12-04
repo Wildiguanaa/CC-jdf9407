@@ -8,8 +8,8 @@ let quotes = ["helloooo","werld"];
 
 //preload makes sure that my images load first before anything else can start
 function preload() {
-    silhouette= loadImage("/media/silhouette_protoman.png"); //loading an image to create an object or boundary for my purpose lol https://p5js.org/reference/p5/loadImage/
-    outline= loadImage("");
+    silhouette= loadImage("media/silhouette_protoman.png"); //loading an image to create an object or boundary for my purpose lol https://p5js.org/reference/p5/loadImage/
+    outline= loadImage("media/proto_man_path.png");
 }
 
 function setup() {
