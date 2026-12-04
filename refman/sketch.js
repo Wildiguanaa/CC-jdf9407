@@ -20,6 +20,7 @@ function setup() {
 }
 
 function draw() {
+    // pick randomly a spot on the canvas
     let x= random(width);
     let y= random(height);
     
