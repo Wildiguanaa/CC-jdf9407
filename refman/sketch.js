@@ -29,4 +29,11 @@ function draw() {
     let y= random(height);
     
     let point= pg.get(x,y); //https://p5js.org/reference/p5/get/ get retrieves a region or specific pixel from the canvas 
+
+    if (blue(point)<129) {
+        fill(0);
+        noStroke();
+        textAlign(CENTER, CENTER);
+        textSize(random(11,22));
+    }
 }
