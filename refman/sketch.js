@@ -35,5 +35,8 @@ function draw() {
         noStroke();
         textAlign(CENTER, CENTER);
         textSize(random(11,22));
+
+        let quote= random(quotes);
+        text(quote,x,y);
     }
 }
