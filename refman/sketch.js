@@ -19,7 +19,7 @@ function setup() {
     pg.background(255); //https://p5js.org/reference/p5/background/
     pg.imageMode(CENTER); //making sure images are positioned from their center point and not the top left corner of them https://p5js.org/reference/p5/imageMode/
 
-    pg.image(silhouette,width/2,height/2);
+    pg.image(silhouette,width/2,height/2, 455, 700);
     pg.loadPixels();
 }
 
