@@ -105,7 +105,7 @@ function drawAnimation() {
   backdrop.fill(0,10);
   backdrop.rect(0,0,400,400);
   backdrop.stroke(255,120,120,90);
-  for (let s of lin) s.step();
+  for (let s of lines) s.step();
 
   pg.blendMode(SCREEN);
   pg.image(backdrop,0,0);
