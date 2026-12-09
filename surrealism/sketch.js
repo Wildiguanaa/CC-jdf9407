@@ -111,7 +111,7 @@ function drawAnimation() {
   pg.image(backdrop,0,0);
   pg.blendMode(BLEND);
   // pg.text("Week 6 Sketch", pg.width / 20, pg.height / 12);    // eyeball swells by the hour   
-  eyeballsize = map(hour(), 0, 23, 100, 180);    // where the melt goes (mouse used directly, like your mapper template)   
+  eyeballsize = map(hour(), 0, 23, 50, 80);    // where the melt goes (mouse used directly, like your mapper template)   
   
   let reachx = 0;   
   let reachy = 0.4;   
