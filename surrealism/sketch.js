@@ -72,6 +72,10 @@ class lines {
     this.prevX= this.x;
     this.prevY=this.y;
   }
+
+  step() {
+    let 
+  }
 }
 
 function drawAnimation() {   
