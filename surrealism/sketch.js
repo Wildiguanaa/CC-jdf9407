@@ -2,7 +2,7 @@ let backdrop; //canvas behind lines
 let lines = [];//list of all lines
 let linecount = []; //amount of lines
 let noiseamount = 70; //bigger means smoother and maybe wider curves
-let eyez = 100;
+let eyevertical = 100; //the verticl position of the eyes
 
 
 let pMapper;
