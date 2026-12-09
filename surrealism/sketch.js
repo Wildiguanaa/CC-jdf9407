@@ -26,7 +26,7 @@ function setup(){
   angleMode(DEGREES);            // for cos/sin in meltedeyeball    
   // 
   pg = createGraphics(400, 400);  
-  backdrop = createGraphics(400,400);
+  backdrop = createGraphics(400,400); //making it the same size as the backgroudn
   backdrop.background(0);
   backdrop.strokeWeight(0.6);
   
