@@ -83,10 +83,12 @@ class lines {
     this.y += sin(s) *1.4 + melty * 0.5; //moving y, because of the melt
 
     if (!insidebodyframe(this.x,this.y)) {
-      this.reappear();
+      this.reappear(); //go back innside
 
     } else {
-      backdrop.line(this.prevX, this.prevY, this.x, this.y);
+      backdrop.line(this.prevX, this.prevY, this.x, this.y); //drawing small parts
+      this.prevX = this.x; //keeping last x up to date
+      this.prevY = this.y;//keeping last y up to date
     }
 
   }
