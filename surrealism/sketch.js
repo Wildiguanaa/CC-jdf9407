@@ -63,6 +63,9 @@ function draw(){
 
 }
 
+class lines {
+  
+}
 
 function drawAnimation() {   
   pg.background(0, 0, 0);   
