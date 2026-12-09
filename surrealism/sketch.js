@@ -63,7 +63,7 @@ function draw(){
 
 }
 
-class lines {
+class Line {
   constructor() { this.reappear();
 
   } //https://beta.p5js.org/reference/p5/class/
