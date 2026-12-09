@@ -37,7 +37,7 @@ function setup(){
   backdrop.strokeWeight(0.6); //making the lines thin
   
   for (let i=0; i<linecount; i++) { //repeating for each line
-    lines.push(new lines()); //after one is made add it to the list
+    lines.push(new Line()); //after one is made add it to the list
   }
   pg.angleMode(DEGREES);         // for pg.rotate   
   // pg.background(34, 0, 0);
