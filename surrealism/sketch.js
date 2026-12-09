@@ -65,7 +65,7 @@ function draw(){
 
 class lines {
   constructor() { this.reappear();
-    
+
   } //https://beta.p5js.org/reference/p5/class/
   reappear() {
     do {
@@ -82,7 +82,13 @@ class lines {
     this.x += cos(s)*1.4 + meltx * 0.5; //moving x, because of the melt
     this.y += sin(s) *1.4 + melty * 0.5; //moving y, because of the melt
 
-    if
+    if (!insidebodyframe(this.x,this.y)) {
+      this.reappear();
+
+    } else {
+      backdrop.line(this.prevX, this.prevY, this.x, this.y);
+    }
+
   }
 }
 
