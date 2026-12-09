@@ -14,7 +14,7 @@ async function setup() {
     createCanvas(650,950);
     background(255); //255 = pure white
     silhouette= await loadImage("media/silhouette_protoman.png"); //loading an image to create an object or boundary for my purpose lol https://p5js.org/reference/p5/loadImage/
-    outline= await loadImage("/media/proto_man_path.png");
+    outline= await loadImage("media/proto_man_path.png");
     
     pg =createGraphics(width, height);
     pg.background(255); //https://p5js.org/reference/p5/background/
