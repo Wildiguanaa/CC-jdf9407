@@ -75,6 +75,8 @@ class lines {
 
   step() {
     let s = noise(this.x/noiseamount, this.y/noiseamount) * 715; //so the noise picks the direction
+
+    this.x += cos(s)*1.4 + meltx * 0.5; //moving x, because of the melt
   }
 }
 
