@@ -27,8 +27,8 @@ function setup(){
   // 
   pg = createGraphics(400, 400);  
   backdrop = createGraphics(400,400); //making it the same size as the backgroudn
-  backdrop.background(0);
-  backdrop.strokeWeight(0.6);
+  backdrop.background(0); //have the backdrop start as a black color
+  backdrop.strokeWeight(0.6); //making the lines thin
   
   for (let i=0; i<linecount; i++) {
     lines.push(new lines());
