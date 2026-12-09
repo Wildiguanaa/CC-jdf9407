@@ -64,7 +64,12 @@ function draw(){
 }
 
 class lines {
-  
+  reappear() {
+    do {
+      this.x = Math.random() * 400; //random x values
+      
+    }
+  }
 }
 
 function drawAnimation() {   
