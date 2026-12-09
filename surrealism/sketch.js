@@ -64,6 +64,7 @@ function draw(){
 }
 
 class lines {
+  constructor() //https://beta.p5js.org/reference/p5/class/
   reappear() {
     do {
       this.x = Math.random() * 400; //random x values
@@ -79,6 +80,7 @@ class lines {
     this.x += cos(s)*1.4 + meltx * 0.5; //moving x, because of the melt
     this.y += sin(s) *1.4 + melty * 0.5; //moving y, because of the melt
 
+    if
   }
 }
 
