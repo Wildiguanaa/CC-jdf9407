@@ -67,8 +67,8 @@ class lines {
   reappear() {
     do {
       this.x = Math.random() * 400; //random x values
-      
-    }
+      this.y = Math.random() * 400; //random y values     
+    } while (!insidebodyframe(this.x,this.y)); //have it try again if it is outside the body
   }
 }
 
