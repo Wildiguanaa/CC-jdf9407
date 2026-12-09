@@ -74,7 +74,7 @@ class lines {
   }
 
   step() {
-    let s = noise(this.x/noiseamount)
+    let s = noise(this.x/noiseamount, this.y/noiseamount) * 715; //so the noise picks the direction
   }
 }
 
