@@ -30,8 +30,8 @@ function setup(){
   backdrop.background(0); //have the backdrop start as a black color
   backdrop.strokeWeight(0.6); //making the lines thin
   
-  for (let i=0; i<linecount; i++) {
-    lines.push(new lines());
+  for (let i=0; i<linecount; i++) { //repeating for each line
+    lines.push(new lines()); //after one is made add it to the list
   }
   pg.angleMode(DEGREES);         // for pg.rotate   
   // pg.background(34, 0, 0);
