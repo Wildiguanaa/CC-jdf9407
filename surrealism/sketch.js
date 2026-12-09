@@ -97,7 +97,7 @@ class Line {
 function drawAnimation() {   
   pg.background(0, 0, 0);   
   pg.noStroke();   
-  pg.fill(50,14,14); 
+  pg.fill(91,30,31); 
   pg.ellipse(150,eyevertical,188,180); //head
   pg.ellipse(150,300,201,266);  //midbody or torso
 
