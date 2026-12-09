@@ -25,7 +25,14 @@ function setup(){
 
   angleMode(DEGREES);            // for cos/sin in meltedeyeball    
   // 
-  pg = createGraphics(400, 400);   
+  pg = createGraphics(400, 400);  
+  backdrop = createGraphics(400,400);
+  backdrop.background(0);
+  backdrop.strokeWeight(0.6);
+  
+  for (let i=0; i<linecount; i++) {
+    lines.push(new lines());
+  }
   pg.angleMode(DEGREES);         // for pg.rotate   
   // pg.background(34, 0, 0);
 
