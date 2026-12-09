@@ -74,7 +74,7 @@ class lines {
   }
 
   step() {
-    let 
+    let s = noise(this.x/noiseamount)
   }
 }
 
