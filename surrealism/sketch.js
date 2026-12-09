@@ -64,7 +64,9 @@ function draw(){
 }
 
 class lines {
-  constructor() //https://beta.p5js.org/reference/p5/class/
+  constructor() { this.reappear();
+    
+  } //https://beta.p5js.org/reference/p5/class/
   reappear() {
     do {
       this.x = Math.random() * 400; //random x values
