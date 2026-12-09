@@ -18,7 +18,7 @@ let pupilsizechangeleft = 20;
 let pupilsizechangeright = 20;
 
 function insidebodyframe(x,y) {
-  let tophead= sq(x-155) /90) + sq((y-eyevertical)/85)<1; // https://v1.p5js.org/reference/p5/sq/ inside the head
+  let tophead= sq((x-155) /90) + sq((y-eyevertical)/85)<1; // https://v1.p5js.org/reference/p5/sq/ inside the head
   let midbody= sq(((x-155)/95)+ sq((y-300)/133))<1; // inside the middle of the body or torso
   return tophead || midbody;
 }
