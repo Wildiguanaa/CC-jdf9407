@@ -70,6 +70,14 @@ function drawAnimation() {
   pg.fill(50,14,14); 
   pg.ellipse(150,eyevertical,188,180); //head
   pg.ellipse(150,300,201,266);  //midbody or torso
+
+  backdrop.noStroke();
+  backdrop.fill(0,10);
+  backdrop.rect(0,0,400,400);
+  backdrop.stroke(255,120,120,90);
+  for (let s of lin) s.step();
+
+  pg.blendMode(SCREEN);
   // pg.text("Week 6 Sketch", pg.width / 20, pg.height / 12);    // eyeball swells by the hour   
   eyeballsize = map(hour(), 0, 23, 100, 180);    // where the melt goes (mouse used directly, like your mapper template)   
   
