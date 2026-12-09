@@ -17,6 +17,10 @@ let melty = 0.4;
 let pupilsizechangeleft = 20; 
 let pupilsizechangeright = 20;
 
+function insidebodyframe(x,y) {
+  let tophead= sq(x-155) /90) + sq((y-eyevertical)/85)<1; // https://v1.p5js.org/reference/p5/sq/ inside the head
+}
+
 function setup(){
 
   let canvas = createCanvas(windowWidth, windowHeight, WEBGL);   
