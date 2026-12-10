@@ -99,7 +99,7 @@ function drawAnimation() {
   pg.noStroke();   
   pg.fill(91,30,31); 
   pg.ellipse(150,eyevertical,188,180); //head
-  pg.ellipse(150,300,201,266);  //midbody or torso
+  pg.ellipse(150,280,201,240);  //midbody or torso
 
   backdrop.noStroke();
   backdrop.fill(0,4);
