@@ -105,6 +105,7 @@ function drawAnimation() {
   backdrop.fill(0,4);
   backdrop.rect(0,0,400,400);
   backdrop.stroke(255,120,120,220);
+  backdrop.strokeWeight(1.2); //thicker strokeweight
   for (let s of lines) s.step();
 
   pg.blendMode(SCREEN);
