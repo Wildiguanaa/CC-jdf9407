@@ -1,16 +1,21 @@
+//global variables
+
+//for the wave-esq line movements
 let backdrop; //canvas behind lines
 let lines = [];//list of all lines
 let linecount = 300; //amount of lines
 let noiseamount = 70; //bigger means smoother and maybe wider curves
 let eyevertical = 100; //the verticl position of the eyes
 
+//for the webcam and body position
 let bodypose; //global variable for the user's body position
 let video; // access webcam video
+let poses = []; //storing the various poses 
 
+//for projection mapping
 let pMapper;
+let pg, quadMap;//pg stands for p5 graphics //quadmap is a four cornered projection mapping surface
 
-let pg, quadMap;
-// let pMapper;
 let calibrating = false; 
 
 let eyeballsize = 100; 
