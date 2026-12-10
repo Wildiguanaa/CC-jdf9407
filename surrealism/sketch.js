@@ -126,8 +126,8 @@ function drawAnimation() {
   melty = lerp(melty, reachy, 0.05);    // shadows   
   pg.noStroke();   
   pg.fill(0, 0, 0, 80);   
-  pg.ellipse(pg.width / 4 + 6, pg.height / 2 + 6, eyeballsize);   
-  pg.ellipse(pg.width / 2 + 6, pg.height / 2 + 6, eyeballsize);    // LEFT eye   
+  pg.ellipse(pg.width / 4 + 6, eyevertical / 2 + 6, eyeballsize);   
+  pg.ellipse(pg.width / 2 + 6, eyevertical / 2 + 6, eyeballsize);    // LEFT eye   
   meltedeyeball(pg.width / 4);   
   drawVeins(pg.width / 4, 22);   
   randomSeed(minute());   
@@ -142,7 +142,7 @@ function drawAnimation() {
 
 function drawVeins(x, count) {   
   pg.push();   
-  pg.translate(x, pg.height / 2);   
+  pg.translate(x, eyevertical / 2);   
   pg.stroke(100, 20, 20, 50);   
   pg.strokeWeight(2);   
   pg.noFill();   
@@ -157,7 +157,7 @@ function drawVeins(x, count) {
     
 function drawIris(x, angle, pupilSize) {   
   pg.push();  
-  pg.translate(x + meltx * 15, pg.height / 2 + melty * 15);   
+  pg.translate(x + meltx * 15, eyevertical / 2 + melty * 15);   
   pg.rotate(angle);   
   pg.noStroke();   
   pg.fill("green");   
@@ -180,7 +180,7 @@ function meltedeyeball(x) {
     xpoint += meltx * pulled * 75;     
     ypoint += melty * pulled * 75;     
     ypoint += noise(i * 0.1, frameCount * 0.2) * 10 * pulled;      
-    pg.vertex(x + xpoint, pg.height / 2 + ypoint);   
+    pg.vertex(x + xpoint,  eyevertical/ 2 + ypoint);   
   }   
     pg.endShape(CLOSE); 
 }  
