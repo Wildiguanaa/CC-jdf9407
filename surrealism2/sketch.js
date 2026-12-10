@@ -4,6 +4,8 @@ let linecount = 300; //amount of lines
 let noiseamount = 70; //bigger means smoother and maybe wider curves
 let eyevertical = 100; //the verticl position of the eyes
 
+let bodypose; //global variable for the user's body position
+let video; // access webcam video
 
 let pMapper;
 
