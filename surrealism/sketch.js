@@ -1,6 +1,6 @@
 let backdrop; //canvas behind lines
 let lines = [];//list of all lines
-let linecount = []; //amount of lines
+let linecount = 300; //amount of lines
 let noiseamount = 70; //bigger means smoother and maybe wider curves
 let eyevertical = 100; //the verticl position of the eyes
 
@@ -49,6 +49,8 @@ function setup(){
     pMapper = createProjectionMapper(this);
 
     quadMap = pMapper.createQuadMap(400, 400);
+
+    console.log(lines.length);
 
 }
 
