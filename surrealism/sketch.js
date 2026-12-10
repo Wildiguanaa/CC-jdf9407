@@ -102,9 +102,9 @@ function drawAnimation() {
   pg.ellipse(150,300,201,266);  //midbody or torso
 
   backdrop.noStroke();
-  backdrop.fill(0,10);
+  backdrop.fill(0,4);
   backdrop.rect(0,0,400,400);
-  backdrop.stroke(255,120,120,90);
+  backdrop.stroke(255,120,120,220);
   for (let s of lines) s.step();
 
   pg.blendMode(SCREEN);
