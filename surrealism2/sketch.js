@@ -206,8 +206,12 @@ class Line {
   reappear() {
     this.alive = false; //no spot found yet
     for (let tries = 0; tries <20; tries ++) {
-      let x = random(camwidth);
-      let y = random(camheight);
+      // let x = random(camwidth);
+      // let y = random(camheight);
+      let group = random([...faces, ...hands]); // to pick a face or hand https://p5js.org/reference/p5/random/
+      let k = group && random() < 0.5 ? random(group.keypoints) : null; // half start on features https://www.w3schools.com/js/js_comparisons.asp
+      let x = k ? k.x : random(camwidth); // feature or random x https://www.w3schools.com/js/js_if_else.asp
+      let y = k ? k.y : random(camheight); // feature or random y https://www.w3schools.com/js/js_if_else.asp
       if (insidebodyframe(x,y)){
         this.x = x;
         this.y = y;
@@ -228,6 +232,7 @@ class Line {
   // }
 
   step() { //if there are no spots yet try again during the next frame
+    if (random() < 0.03) this.alive = false; // refresh lines so features stay full https://p5js.org/reference/p5/random/
     if (!this.alive) {
       this.reappear();
       return;
