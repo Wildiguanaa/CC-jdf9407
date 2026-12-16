@@ -148,10 +148,12 @@ function updatesilhouette() {
   silhouette.loadPixels(); //so i can read pixel colors quickly
 }
 
+
 //just making the question is the joint real/trustworhty answered hopefully a bit better
 function sure(point) {
   return point && point.confidence > 0.2; //the joint probably exists and the model is 20 persent sure/certain
 }
+
 
 //rewriting insidebodyframe as it used to be tied to the eyes
 function insidebodyframe(x,y) {
@@ -162,6 +164,22 @@ function insidebodyframe(x,y) {
   }
   return silhouette.pixels[(my*silscale.width + mx)*4] >128; //white means its inside
 }
+
+function updatehands() {
+  for (let i=0; i<2; i++) {
+    let targetx = 0;
+    let targety = 0;
+    if (hands[i]) {
+      let wrist = hands[i].keypoints[0];
+      let tip = hands[i].keypoints[8];
+      let v = createVector(tip.x - wrist.x, tip.y - wrist.y); 
+      v.normalize();
+      targetx = v.x;
+      targety = v.y;
+    }
+  }
+}
+
 
 class Line {
   constructor() { this.reappear();
