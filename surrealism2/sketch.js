@@ -277,26 +277,25 @@ function drawAnimation() {
   }
 }
 
-  let reachx = 0;   
-  let reachy = 0.4;   
-  if (mouseIsPressed && !calibrating) {     
-    reachx = (mouseX - pg.width / 2) / (pg.width / 2);     
-    reachy = (mouseY - pg.height / 2) / (pg.height / 2);   
-  }   
+//   let reachx = 0;   
+//   let reachy = 0.4;   
+//   if (mouseIsPressed && !calibrating) {     
+//     reachx = (mouseX - pg.width / 2) / (pg.width / 2);     
+//     reachy = (mouseY - pg.height / 2) / (pg.height / 2);   
+//   }   
   
-  meltx = lerp(meltx, reachx, 0.05);   
+//   meltx = lerp(meltx, reachx, 0.05);   
   
-  melty = lerp(melty, reachy, 0.05);    // shadows   
-  pg.noStroke();   
-  pg.fill(0, 0, 0, 80);   
+//   melty = lerp(melty, reachy, 0.05);    // shadows   
+//   pg.noStroke();   
+//   pg.fill(0, 0, 0, 80);   
   
-  randomSeed(minute());   
+//   randomSeed(minute());   
   
-  randomSeed(minute());   
+//   randomSeed(minute());   
   
   
-}  
-
+// }  
 
 
 function keyPressed() {   
@@ -314,6 +313,9 @@ function keyPressed() {
     case "s":       
     pMapper.save("map.json");      
     break;   
+    case "d";
+    troubleshoot = !troubleshoot; // d button toggles the troubleshoot view
+    break;
   } 
 }
 
