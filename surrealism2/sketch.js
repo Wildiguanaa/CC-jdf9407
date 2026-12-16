@@ -8,15 +8,22 @@ let noiseamount = 70; //bigger means smoother and maybe wider curves
 
 
 //for the webcam and body position
-let bodypose; //global variable for the user's body position
 let video; // access webcam video
+let bodypose; //global variable for the user's body position
+let handpose; //global variable for the user's hand position
 let poses = []; //storing the various poses 
+let hands = []; //storing the various hand positions
+let silhouette; //silhouette of body
+const silscale = 0.25; // the silhouette of the body is a quarter of the size of the real one to make it quicker to load and check
 
 //for projection mapping
 let pMapper;
 let pg, quadMap;//pg stands for p5 graphics //quadmap is a four cornered projection mapping surface
 
 let calibrating = false; 
+
+
+
 
 
 
