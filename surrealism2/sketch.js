@@ -72,7 +72,8 @@ function setup(){
   backdrop.pixelDensity(1); //
   backdrop.background(0); //have the backdrop start as a black color
  
-  
+  silhouette= createGraphics(camwidth*silscale, camheight*silscale);
+  silhouette.pixelDensity(1);
   
   for (let i=0; i<linecount; i++) { //repeating for each line
     lines.push(new Line()); //after one is made add it to the list
