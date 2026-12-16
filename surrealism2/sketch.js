@@ -19,7 +19,22 @@ let handdirectionx = [0,0]; //hands drag direction/movement along the x axis lef
 let handdirectiony = [0,0];//hands drag direction/movement along the y axis up (-1) and down (+1)
 let handradius = 145; //how far a hand's pull/or extension reaches
 let troubleshoot = false; //want to have not a fail safe but just a button to press to see what the computer is seeing just in case i need to troubleshoot
-
+const camwidth = 640;
+const camheight = 480;
+const jointbones = [
+  ["left_shoulder", "right_shoulder"],
+  ["left_shoulder", "left_elbow"],
+  ["left_elbow", "left_wrist"],
+  ["left_shoulder", "left_hip"],
+  ["left_hip", "left_knee"],
+  ["left_knee", "left_ankle"],
+  ["left_hip", "right_hip"],
+  ["right_shoulder", "right_elbow"],
+  ["right_elbow", "right_wrist"],
+  ["right_shoulder", "right_hip"],
+  ["right_hip", "right_knee"],
+  ["right_knee", "right_ankle"]
+]
 
 //for projection mapping
 let pMapper;
