@@ -137,50 +137,7 @@ function drawAnimation() {
   
 }  
 
-function drawVeins(x, count) {   
-  pg.push();   
-  pg.translate(x, eyevertical / 2);   
-  pg.stroke(100, 20, 20, 50);   
-  pg.strokeWeight(2);   
-  pg.noFill();   
-  let step = 360 / count;   
-  for (let i = 0; i < count; i++) {     
-    pg.line(20, 0, eyeballsize / 2, 0);  // replaces polarLine     
-    pg.ellipse(26, 0, 6, 10);            // replaces polarEllipse     
-    pg.rotate(step);   
-  }   
-    pg.pop(); 
-}  
-    
-function drawIris(x, angle, pupilSize) {   
-  pg.push();  
-  pg.translate(x + meltx * 15, eyevertical / 2 + melty * 15);   
-  pg.rotate(angle);   
-  pg.noStroke();   
-  pg.fill("green");   
-  pg.ellipse(15, 0, 70);   
-  pg.fill("black");   
-  pg.ellipse(15, 0, pupilSize);   
-  pg.pop(); 
-}  
-  
-function meltedeyeball(x) {   
-  pg.fill(200);   
-  pg.noStroke();   
-  pg.beginShape();   
-  for (let i = 0; i < 360; i += 5) {     
-    let r = eyeballsize / 2;     
-    let xpoint = cos(i) * r;     
-    let ypoint = sin(i) * r;      
-    let direction = cos(i) * meltx + sin(i) * melty;     
-    let pulled = max(0, direction);      
-    xpoint += meltx * pulled * 75;     
-    ypoint += melty * pulled * 75;     
-    ypoint += noise(i * 0.1, frameCount * 0.2) * 10 * pulled;      
-    pg.vertex(x + xpoint,  eyevertical/ 2 + ypoint);   
-  }   
-    pg.endShape(CLOSE); 
-}  
+
 
 function keyPressed() {   
   switch (key) {     case "c":       
@@ -204,23 +161,3 @@ function keyPressed() {
 
 
 
-
-
-// function keyPressed() {
-//   switch (key) {
-//     case "c":
-//       pMapper.toggleCalibration();
-//       break;
-//     case "f":
-//       let fs = fullscreen();
-//       fullscreen(!fs);
-//       break;
-//     case "l":
-//       pMapper.load("maps/map.json");
-//       break;
-
-//     case "s":
-//       pMapper.save("map.json");
-//       break;
-//   }
-// }
