@@ -137,8 +137,18 @@ function updatesilhouette() {
       silhouette.endShape(CLOSE);   
     }
 
+    //the head
+    let nose = pose.nose;
+    if (sure(nose)) {
+      silhouette.noStroke();
+      silhouette.ellipse(nose.x*silscale, nose.y*silscale,
+        shoulderw*0.9, shoulderw*1.1);
+    }
   }
+  silhouette.loadPixels(); //so i can read pixel colors quickly
 }
+
+
 class Line {
   constructor() { this.reappear();
 
