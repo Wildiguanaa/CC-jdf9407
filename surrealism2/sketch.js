@@ -211,7 +211,12 @@ class Line {
   //   this.prevY=this.y; //so it tries to remember where y starts
   // }
 
-  step() {
+  step() { //if there are no spots yet try again during the next frame
+    if (!this.alive) {
+      this.reappear();
+      return;
+    }
+
     let s = noise(this.x/noiseamount, this.y/noiseamount) * 715; //so the noise picks the direction
 
     this.x += cos(s)*1.4 + meltx * 0.5; //moving x, because of the melt
