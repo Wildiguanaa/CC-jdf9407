@@ -148,6 +148,10 @@ function updatesilhouette() {
   silhouette.loadPixels(); //so i can read pixel colors quickly
 }
 
+//just making the question is the joint real/trustworhty answered hopefully a bit better
+function sure(point) {
+  return point && point.confidence > 0.2; //the joint probably exists and the model is 20 persent sure/certain
+}
 
 class Line {
   constructor() { this.reappear();
