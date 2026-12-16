@@ -206,6 +206,7 @@ class Line {
         break;
       }
     }
+  }
 
   //   do {
   //     this.x = Math.random() * 400; //random x values
