@@ -264,6 +264,18 @@ function drawAnimation() {
   pg.image(backdrop,0,0);
   pg.blendMode(BLEND);
   
+  if (troubleshoot) {
+    pg.tint(255,60);
+    pg.image(silhouette, 0, 0, camwidth, camheight);
+    pg.noTint();
+    pg.noStroke();
+    pg.fill(0, 255, 0);
+    for (let h of hands) {
+      for (let k of h.keypoints) pg.ellipse(k.x, k.y, 6);
+    }
+  }
+
+
   let reachx = 0;   
   let reachy = 0.4;   
   if (mouseIsPressed && !calibrating) {     
