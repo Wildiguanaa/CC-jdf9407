@@ -61,10 +61,10 @@ function setup(){
   video.hide(); // i want to hide the raw video so we end up just seeing the silhouette of the body and its lines 
 
   //ml5 reading/interpretin g the video
-  bodypose = ml5.bodypose();
-  bodypose.detectStart(video, haveposes);
-  handpose = ml5.handpose();
-  handpose.detectStart(video, havehands);
+  bodypose = ml5.bodypose(); //loading the model of the body
+  bodypose.detectStart(video, haveposes); //continuous detection for the above, trying to send over the results to haveposes
+  handpose = ml5.handpose();//loading the model of the hands
+  handpose.detectStart(video, havehands);//continuous detection for the above, trying to send over the results to havehands
 
   pg = createGraphics(400, 400);  
   backdrop = createGraphics(400,400); //making it the same size as the backgroudn
