@@ -7,20 +7,33 @@ let linecount = 300; //amount of lines
 let noiseamount = 70; //bigger means smoother and maybe wider curves
 
 
-//for the webcam and body position
+//ml5 and for the webcam and body position
 let video; // access webcam video
 let bodypose; //global variable for the user's body position
 let handpose; //global variable for the user's hand position
 let poses = []; //storing the various poses 
 let hands = []; //storing the various hand positions
+
+//the shape of the body global variables
 let silhouette; //silhouette of body
 const silscale = 0.25; // the silhouette of the body is a quarter of the size of the real one to make it quicker to load and check
+
+// hand movement/drag
 let handdirectionx = [0,0]; //hands drag direction/movement along the x axis left (-1) and right (+1)
 let handdirectiony = [0,0];//hands drag direction/movement along the y axis up (-1) and down (+1)
 let handradius = 145; //how far a hand's pull/or extension reaches
+
+//for projection mapping
+let pMapper;
+let pg, quadMap;//pg stands for p5 graphics //quadmap is a four cornered projection mapping surface
+let calibrating = false; 
+
+// troubleshooting and cam size
 let troubleshoot = false; //want to have not a fail safe but just a button to press to see what the computer is seeing just in case i need to troubleshoot
 const camwidth = 640;
 const camheight = 480;
+
+// which of the joints are connecting to make the body work
 const jointbones = [ //these are the pairs of joints/bones i need to connect like arms elbows legs etc.
   ["left_shoulder", "right_shoulder"],
   ["left_shoulder", "left_elbow"],
@@ -36,25 +49,12 @@ const jointbones = [ //these are the pairs of joints/bones i need to connect lik
   ["right_knee", "right_ankle"]
 ]
 
-//for projection mapping
-let pMapper;
-let pg, quadMap;//pg stands for p5 graphics //quadmap is a four cornered projection mapping surface
-
-let calibrating = false; 
-
-
-
-
-
-
 
 function setup(){
-
   let canvas = createCanvas(windowWidth, windowHeight, WEBGL);   
   canvas.parent('week5-sketch');   
-
-
   angleMode(DEGREES);            // for cos/sin in meltedeyeball    
+  
   // 
   pg = createGraphics(400, 400);  
   backdrop = createGraphics(400,400); //making it the same size as the backgroudn
