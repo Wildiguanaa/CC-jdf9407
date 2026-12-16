@@ -219,8 +219,11 @@ class Line {
 
     let s = noise(this.x/noiseamount, this.y/noiseamount) * 715; //so the noise picks the direction
 
-    this.x += cos(s)*1.4 + meltx * 0.5; //moving x, because of the melt
-    this.y += sin(s) *1.4 + melty * 0.5; //moving y, because of the melt
+    let dx = cos(s)*1.4;
+    let dy = sin(s)* 1.4;
+
+    // this.x += cos(s)*1.4 + meltx * 0.5; //moving x, because of the melt
+    // this.y += sin(s) *1.4 + melty * 0.5; //moving y, because of the melt
 
     if (!insidebodyframe(this.x,this.y)) {
       this.reappear(); //go back innside
