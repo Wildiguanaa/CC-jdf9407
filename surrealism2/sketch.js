@@ -163,7 +163,7 @@ function sure(point) {
 function insidebodyframe(x,y) {
   let mx = floor(x * silscale); //cam position then translates to mask position
   let my = floor(y*silscale);
-  if (mx <0 || mx>=silhouette.width ||my>=silhouette.height){
+  if (mx <0 || mx>=silhouette.width ||my<0 || my>=silhouette.height){
     return false; //if it is off or outside the edge of the silhouette it means it is outside
   }
   return silhouette.pixels[(my*silscale.width + mx)*4] >128; //white means its inside
