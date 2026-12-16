@@ -13,6 +13,8 @@ let handpose; //global variable for the user's hand position
 let poses = []; //storing the various poses 
 let hands = []; //storing the various hand positions
 
+let facemesh, faces = []; //face model and those results https://docs.ml5js.org/#/reference/facemesh
+
 //the shape of the body global variables
 let silhouette; //silhouette of body
 const silscale = 0.25; // the silhouette of the body is a quarter of the size of the real one to make it quicker to load and check
