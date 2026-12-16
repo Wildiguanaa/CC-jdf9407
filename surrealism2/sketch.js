@@ -166,7 +166,7 @@ function insidebodyframe(x,y) {
   if (mx <0 || mx>=silhouette.width ||my<0 || my>=silhouette.height){
     return false; //if it is off or outside the edge of the silhouette it means it is outside
   }
-  return silhouette.pixels[(my*silscale.width + mx)*4] >128; //white means its inside
+  return silhouette.pixels[(my*silhouette.width + mx)*4] >128; //white means its inside
 }
 
 
