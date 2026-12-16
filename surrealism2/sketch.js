@@ -17,6 +17,9 @@ let silhouette; //silhouette of body
 const silscale = 0.25; // the silhouette of the body is a quarter of the size of the real one to make it quicker to load and check
 let handdirectionx = [0,0]; //hands drag direction/movement along the x axis left (-1) and right (+1)
 let handdirectiony = [0,0];//hands drag direction/movement along the y axis up (-1) and down (+1)
+let handradius = 145; //how far a hand's pull/or extension reaches
+let troubleshoot = false; //want to have not a fail safe but just a button to press to see what the computer is seeing just in case i need to troubleshoot
+
 
 //for projection mapping
 let pMapper;
