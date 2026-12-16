@@ -285,13 +285,13 @@ function drawAnimation() {
   pg.image(backdrop,0,0);
   pg.blendMode(BLEND);
 
-  pg.noStroke();
-  pg.fill(255, 210, 210);
-  for (let f of faces) for (let k of f.keypoints) pg.circle(k.x,k.y,2.5);
-  pg.stroke(255, 210, 210);
-  pg.strokeWeight(4);
-  for (let h of hands) for (let [a,b] of handpose.getConnections())
-    pg.line(h.keypoints[a].x, h.keypoints[a].y, h.keypoints[b].x, h.keypoints[b].y);
+  // pg.noStroke();
+  // pg.fill(255, 210, 210);
+  // for (let f of faces) for (let k of f.keypoints) pg.circle(k.x,k.y,2.5);
+  // pg.stroke(255, 210, 210);
+  // pg.strokeWeight(4);
+  // for (let h of hands) for (let [a,b] of handpose.getConnections())
+  //   pg.line(h.keypoints[a].x, h.keypoints[a].y, h.keypoints[b].x, h.keypoints[b].y);
   
   //what the computer sees
   if (troubleshoot) {
