@@ -55,7 +55,11 @@ function setup(){
   canvas.parent('week5-sketch');   
   angleMode(DEGREES);            // for cos/sin in meltedeyeball    
   
-  // 
+  // webcam stuff
+  video = createCapture(VIDEO); //turn the wbcam on
+  video.size(camwidth, camheight); 
+  video.hide(); // i want to hide the raw video so we end up just seeing the silhouette of the body and its lines 
+  
   pg = createGraphics(400, 400);  
   backdrop = createGraphics(400,400); //making it the same size as the backgroudn
   backdrop.background(0); //have the backdrop start as a black color
