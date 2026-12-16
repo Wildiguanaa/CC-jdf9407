@@ -264,17 +264,18 @@ function drawAnimation() {
   pg.image(backdrop,0,0);
   pg.blendMode(BLEND);
   
+  //what the computer sees
   if (troubleshoot) {
-    pg.tint(255,60);
-    pg.image(silhouette, 0, 0, camwidth, camheight);
+    pg.tint(255,60); //making ths silhouette see through 
+    pg.image(silhouette, 0, 0, camwidth, camheight); //silhouette being stretched to its fullest size
     pg.noTint();
     pg.noStroke();
-    pg.fill(0, 255, 0);
+    pg.fill(0, 255, 0); //having green dot on every hand point
     for (let h of hands) {
       for (let k of h.keypoints) pg.ellipse(k.x, k.y, 6);
     }
   }
-
+}
 
   let reachx = 0;   
   let reachy = 0.4;   
