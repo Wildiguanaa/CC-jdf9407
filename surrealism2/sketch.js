@@ -78,19 +78,9 @@ function setup(){
   for (let i=0; i<linecount; i++) { //repeating for each line
     lines.push(new Line()); //after one is made add it to the list
   }
-  pg.angleMode(DEGREES);         // for pg.rotate   
-  // pg.background(34, 0, 0);
-
-    // createCanvas(600,600,WEBGL)
-    // background(100)
-    // pg =createGraphics(400, 400)
-    // pg.background(0)
+  
     pMapper = createProjectionMapper(this);
-
-    quadMap = pMapper.createQuadMap(400, 400);
-
-    console.log(lines.length);
-
+    quadMap = pMapper.createQuadMap(camwidth, camheight);
 }
 
 function draw(){
