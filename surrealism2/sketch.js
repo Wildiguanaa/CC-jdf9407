@@ -6,7 +6,6 @@ let lines = [];//list of all lines
 let linecount = 300; //amount of lines
 let noiseamount = 70; //bigger means smoother and maybe wider curves
 
-
 //ml5 and for the webcam and body position
 let video; // access webcam video
 let bodypose; //global variable for the user's body position
@@ -72,6 +71,7 @@ function setup(){
   backdrop.pixelDensity(1); //https://p5js.org/reference/p5/pixelDensity/
   backdrop.background(0); //have the backdrop start as a black color
  
+  //visual of the smaller body
   silhouette= createGraphics(camwidth*silscale, camheight*silscale);
   silhouette.pixelDensity(1);
   
@@ -110,7 +110,7 @@ function updatesilhouette() {
   for (let pose of poses) { //makiung sure every person is found/detected
     let ls = pose.left_shoulder;
     let rs = pose.right_shoulder;
-    if (!sure(ls) || !sure(rs)) continue; //i should just skip this if the shoulders become unclear
+    if (!sure(ls) || !sure(rs)) continue; //i should just skip this if the shoulders become unclear https://www.w3schools.com/js/js_continue.asp and https://www.w3schools.com/jsref/jsref_continue.asp and this for the logical operatoe https://www.w3schools.com/js/js_logical.asp
     let shoulderw = dist(ls.x,ls.y,rs.x,rs.y) * silscale; //width of body
 
     //tryna get the arms and legs
