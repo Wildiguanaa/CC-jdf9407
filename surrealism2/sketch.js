@@ -21,7 +21,7 @@ let handradius = 145; //how far a hand's pull/or extension reaches
 let troubleshoot = false; //want to have not a fail safe but just a button to press to see what the computer is seeing just in case i need to troubleshoot
 const camwidth = 640;
 const camheight = 480;
-const jointbones = [
+const jointbones = [ //these are the pairs of joints/bones i need to connect like arms elbows legs etc.
   ["left_shoulder", "right_shoulder"],
   ["left_shoulder", "left_elbow"],
   ["left_elbow", "left_wrist"],
