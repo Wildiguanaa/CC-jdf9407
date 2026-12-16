@@ -90,6 +90,9 @@ async function setup(){
   
     pMapper = createProjectionMapper(this);
     quadMap = pMapper.createQuadMap(camwidth, camheight);
+  
+  facemesh = await ml5.faceMesh(); //load face model
+  facemesh.detectStart(video, results => faces = results); //keep the newest faces
 }
 
 
