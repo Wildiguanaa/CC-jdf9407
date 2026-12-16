@@ -15,6 +15,8 @@ let poses = []; //storing the various poses
 let hands = []; //storing the various hand positions
 let silhouette; //silhouette of body
 const silscale = 0.25; // the silhouette of the body is a quarter of the size of the real one to make it quicker to load and check
+let handdirectionx = [0,0]; //hands drag direction/movement along the x axis left (-1) and right (+1)
+let handdirectiony = [0,0];//hands drag direction/movement along the y axis up (-1) and down (+1)
 
 //for projection mapping
 let pMapper;
