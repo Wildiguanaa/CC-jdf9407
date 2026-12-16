@@ -179,6 +179,8 @@ function updatehands() {
       targetx = v.x;
       targety = v.y;
     }
+    handdirectionx[i] = lerp(handdirectionx[i], targetx, 0.1); //smooth towards target easing
+    handdirectiony[i] = lerp(handdirectiony[i], targety, 0.1);
   }
 }
 
