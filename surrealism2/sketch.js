@@ -101,6 +101,20 @@ function draw(){
     quadMap.displayTexture(pg);
 }
 
+
+function updatesilhouette() {
+  silhouette.background(0); //black background outside the body
+  silhouette.stroke(249); //near white inside the body
+  silhouette.fill(249); //same as above!!!
+
+  for (let pose of poses) {
+    let ls = pose.left_shoulder;
+    let rs = pose.right_shoulder;
+    if (!sure(ls) || !sure(rs)) continue; //
+    let shoulderw = dist(ls.x,ls.y,rs.x,rs.y) * silscale; //
+    
+  }
+}
 class Line {
   constructor() { this.reappear();
 
