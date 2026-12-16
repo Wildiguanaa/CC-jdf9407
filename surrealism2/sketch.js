@@ -225,6 +225,17 @@ class Line {
     // this.x += cos(s)*1.4 + meltx * 0.5; //moving x, because of the melt
     // this.y += sin(s) *1.4 + melty * 0.5; //moving y, because of the melt
 
+    //each hand drags nearby lines close to them
+    for (let i=0; i<hands.length && i <2; i++) {
+      let center = hands[i].keypoints[9];
+      let d = dist(this.x, this.y, center.x, center.y); //the distance to hand
+      if (d<handradius) {
+        let strength = map(d, 0, handradius, 1, 0);
+        dx += handdirectionx * strength * 5;
+        dy += handdirectiony * strength * 5;
+      }
+    }
+
     if (!insidebodyframe(this.x,this.y)) {
       this.reappear(); //go back innside
 
