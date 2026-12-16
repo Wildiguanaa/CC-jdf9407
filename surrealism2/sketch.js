@@ -66,10 +66,13 @@ function setup(){
   handpose = ml5.handpose();//loading the model of the hands
   handpose.detectStart(video, havehands);//continuous detection for the above, trying to send over the results to havehands
 
-  pg = createGraphics(400, 400);  
-  backdrop = createGraphics(400,400); //making it the same size as the backgroudn
+  pg = createGraphics(camwidth, camheight); 
+  pg.pixelDensity(1); //
+  backdrop = createGraphics(camwidth,camheight); //making it the same size as the backgroudn
+  backdrop.pixelDensity(1); //
   backdrop.background(0); //have the backdrop start as a black color
-  backdrop.strokeWeight(0.6); //making the lines thin
+ 
+  
   
   for (let i=0; i<linecount; i++) { //repeating for each line
     lines.push(new Line()); //after one is made add it to the list
