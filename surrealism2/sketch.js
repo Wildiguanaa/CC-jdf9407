@@ -130,7 +130,11 @@ function updatesilhouette() {
     if (sure(lh) && sure(rh)) {
       silhouette.noStroke();
       silhouette.beginShape();
-      silhouette.vertex(ls.x)
+      silhouette.vertex(ls.x*silscale, ls.y*silscale);
+      silhouette.vertex(rs.x*silscale, rs.y*silscale);   
+      silhouette.vertex(rh.x*silscale, rh.y*silscale);
+      silhouette.vertex(lh.x*silscale, lh.y*silscale); 
+      silhouette.endShape(CLOSE);   
     }
 
   }
