@@ -83,6 +83,14 @@ function setup(){
     quadMap = pMapper.createQuadMap(camwidth, camheight);
 }
 
+//ml5 callbacks where called back automatically with the new results
+function haveposes(results) {
+  poses = results; //saves the body poses
+}
+function havehands(results) {
+  hands = results; //saves hands
+}
+
 function draw(){
     background(0);   
     drawAnimation();               // paints onto pg   
