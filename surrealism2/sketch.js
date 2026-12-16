@@ -107,11 +107,11 @@ function updatesilhouette() {
   silhouette.stroke(249); //near white inside the body
   silhouette.fill(249); //same as above!!!
 
-  for (let pose of poses) {
+  for (let pose of poses) { //makiung sure every person is found/detected
     let ls = pose.left_shoulder;
     let rs = pose.right_shoulder;
-    if (!sure(ls) || !sure(rs)) continue; //
-    let shoulderw = dist(ls.x,ls.y,rs.x,rs.y) * silscale; //
+    if (!sure(ls) || !sure(rs)) continue; //i should just skip this if the shoulders become unclear
+    let shoulderw = dist(ls.x,ls.y,rs.x,rs.y) * silscale; //width of body
 
   }
 }
