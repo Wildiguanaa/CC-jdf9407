@@ -109,10 +109,9 @@ function draw(){
 
 function updatesilhouette() {
   silhouette.background(0); //black background outside the body
-  silhouette.stroke(249); //near white inside the body
-  silhouette.fill(249); //same as above!!!
-
   for (let pose of poses) { //makiung sure every person is found/detected
+    silhouette.stroke(249); //near white inside the body
+    silhouette.fill(249); //same as above!!!
     let ls = pose.left_shoulder;
     let rs = pose.right_shoulder;
     if (!sure(ls) || !sure(rs)) continue; //i should just skip this if the shoulders become unclear https://www.w3schools.com/js/js_continue.asp and https://www.w3schools.com/jsref/jsref_continue.asp and this for the logical operatoe https://www.w3schools.com/js/js_logical.asp
