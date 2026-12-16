@@ -49,10 +49,10 @@ const jointbones = [ //these are the pairs of joints/bones i need to connect lik
 ]
 
 
-function preload() { //loading models before i use setup function
-  bodypose = ml5.bodypose(); // loading the body model https://docs.ml5js.org/#/reference/bodypose
-  handpose = ml5.handpose();// loading the hand model https://docs.ml5js.org/#/reference/handpose
-}
+// function preload() { //loading models before i use setup function
+//   bodypose = ml5.bodypose(); // loading the body model https://docs.ml5js.org/#/reference/bodypose
+//   handpose = ml5.handpose();// loading the hand model https://docs.ml5js.org/#/reference/handpose
+// }
 
 function setup(){
   let canvas = createCanvas(windowWidth, windowHeight, WEBGL);   
