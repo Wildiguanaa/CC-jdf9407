@@ -111,7 +111,7 @@ function updatesilhouette() {
     let ls = pose.left_shoulder;
     let rs = pose.right_shoulder;
     if (!sure(ls) || !sure(rs)) continue; //i should just skip this if the shoulders become unclear https://www.w3schools.com/js/js_continue.asp and https://www.w3schools.com/jsref/jsref_continue.asp and this for the logical operatoe https://www.w3schools.com/js/js_logical.asp
-    let shoulderw = dist(ls.x,ls.y,rs.x,rs.y) * silscale; //width of body
+    let shoulderw = dist(ls.x,ls.y,rs.x,rs.y) * silscale; //width of body https://p5js.org/reference/p5/dist/ 
 
     //tryna get the arms and legs
     silhouette.strokeWeight(max(4, shoulderw*0.3)); //the thickness scales with the size of the body
