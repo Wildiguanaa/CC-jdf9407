@@ -56,20 +56,20 @@ function setup(){
   angleMode(DEGREES);            // for cos/sin in meltedeyeball    
   
   // webcam stuff
-  video = createCapture(VIDEO); //turn the wbcam on
+  video = createCapture(VIDEO); //turn the wbcam on https://p5js.org/reference/p5/createCapture/
   video.size(camwidth, camheight); 
   video.hide(); // i want to hide the raw video so we end up just seeing the silhouette of the body and its lines 
 
   //ml5 reading/interpretin g the video
-  bodypose = ml5.bodypose(); //loading the model of the body
-  bodypose.detectStart(video, haveposes); //continuous detection for the above, trying to send over the results to haveposes
+  bodypose = ml5.bodypose(); //loading the model of the body https://docs.ml5js.org/#/reference/bodypose
+  bodypose.detectStart(video, haveposes); //continuous detection for the above, trying to send over the results to haveposes https://editor.p5js.org/ml5/sketches/OukJYAJAb
   handpose = ml5.handpose();//loading the model of the hands
-  handpose.detectStart(video, havehands);//continuous detection for the above, trying to send over the results to havehands
+  handpose.detectStart(video, havehands);//continuous detection for the above, trying to send over the results to havehands https://editor.p5js.org/ml5/sketches/OukJYAJAb
 
   pg = createGraphics(camwidth, camheight); 
-  pg.pixelDensity(1); //
+  pg.pixelDensity(1); //https://p5js.org/reference/p5/pixelDensity/ pixel amount and you can scale it
   backdrop = createGraphics(camwidth,camheight); //making it the same size as the backgroudn
-  backdrop.pixelDensity(1); //
+  backdrop.pixelDensity(1); //https://p5js.org/reference/p5/pixelDensity/
   backdrop.background(0); //have the backdrop start as a black color
  
   silhouette= createGraphics(camwidth*silscale, camheight*silscale);
@@ -112,7 +112,7 @@ function updatesilhouette() {
     let rs = pose.right_shoulder;
     if (!sure(ls) || !sure(rs)) continue; //
     let shoulderw = dist(ls.x,ls.y,rs.x,rs.y) * silscale; //
-    
+
   }
 }
 class Line {
