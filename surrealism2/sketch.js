@@ -318,7 +318,7 @@ function keyPressed() {
     case "s":       
     pMapper.save("map.json");      
     break;   
-    case "d";
+    case "d":
     troubleshoot = !troubleshoot; // d button toggles the troubleshoot view
     break;
   } 
