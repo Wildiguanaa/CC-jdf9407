@@ -5,7 +5,7 @@ let backdrop; //canvas behind lines
 let lines = [];//list of all lines
 let linecount = 300; //amount of lines
 let noiseamount = 70; //bigger means smoother and maybe wider curves
-let eyevertical = 100; //the verticl position of the eyes
+
 
 //for the webcam and body position
 let bodypose; //global variable for the user's body position
@@ -18,11 +18,7 @@ let pg, quadMap;//pg stands for p5 graphics //quadmap is a four cornered project
 
 let calibrating = false; 
 
-let eyeballsize = 100; 
-let meltx = 0; 
-let melty = 0.4; 
-let pupilsizechangeleft = 20; 
-let pupilsizechangeright = 20;
+
 
 function insidebodyframe(x,y) {
   let tophead= sq((x-155) /90) + sq((y-eyevertical)/85)<1; // https://v1.p5js.org/reference/p5/sq/ inside the head
@@ -120,8 +116,6 @@ function drawAnimation() {
   pg.blendMode(SCREEN);
   pg.image(backdrop,0,0);
   pg.blendMode(BLEND);
-  // pg.text("Week 6 Sketch", pg.width / 20, pg.height / 12);    // eyeball swells by the hour   
-  eyeballsize = map(hour(), 0, 23, 50, 80);    // where the melt goes (mouse used directly, like your mapper template)   
   
   let reachx = 0;   
   let reachy = 0.4;   
@@ -135,18 +129,12 @@ function drawAnimation() {
   melty = lerp(melty, reachy, 0.05);    // shadows   
   pg.noStroke();   
   pg.fill(0, 0, 0, 80);   
-  pg.ellipse(pg.width / 4 + 6, eyevertical / 2 + 6, eyeballsize);   
-  pg.ellipse(pg.width / 2 + 6, eyevertical / 2 + 6, eyeballsize);    // LEFT eye   
-  meltedeyeball(pg.width / 4);   
-  drawVeins(pg.width / 4, 22);   
+  
   randomSeed(minute());   
-  pupilsizechangeleft = lerp(pupilsizechangeleft, random(10, 35), 0.05);   
-  drawIris(pg.width / 4, map(second(), 0, 60, 0, 360), pupilsizechangeleft);    // RIGHT eye   
-  meltedeyeball(pg.width / 2);   
-  drawVeins(pg.width / 2, 24);   
+  
   randomSeed(minute());   
-  pupilsizechangeright = lerp(pupilsizechangeright, random(10, 35), 0.05);   
-  drawIris(pg.width / 2, map(second(), 0, 60, 0, 360), pupilsizechangeright); 
+  
+  
 }  
 
 function drawVeins(x, count) {   
