@@ -236,6 +236,9 @@ class Line {
       }
     }
 
+    this.x += dx; //applying the total amount of movement
+    this.y += dy; 
+
     if (!insidebodyframe(this.x,this.y)) {
       this.reappear(); //go back innside
 
