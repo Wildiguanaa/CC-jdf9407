@@ -236,8 +236,8 @@ class Line {
       let d = dist(this.x, this.y, center.x, center.y); //the distance to hand
       if (d<handradius) {
         let strength = map(d, 0, handradius, 1, 0);
-        dx += handdirectionx * strength * 5;
-        dy += handdirectiony * strength * 5;
+        dx += handdirectionx[i] * strength * 5;
+        dy += handdirectiony[i] * strength * 5;
       }
     }
 
