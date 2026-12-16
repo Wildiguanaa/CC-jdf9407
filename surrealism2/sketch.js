@@ -153,6 +153,15 @@ function sure(point) {
   return point && point.confidence > 0.2; //the joint probably exists and the model is 20 persent sure/certain
 }
 
+function insidebodyframe(x,y) {
+  let mx = floor(x * silscale); 
+  let my = floor(y*silscale);
+  if (mx <0 || mx>=silhouette.width ||my>=silhouette.height){
+    return false; 
+  }
+  return silhouette.pixels[(my*silscale.width + mx)*4] >128;
+}
+
 class Line {
   constructor() { this.reappear();
 
