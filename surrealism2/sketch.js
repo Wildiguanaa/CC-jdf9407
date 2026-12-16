@@ -187,9 +187,17 @@ function updatehands() {
 
 class Line {
   constructor() { this.reappear();
-
   } //https://beta.p5js.org/reference/p5/class/
   reappear() {
+    this.alive = false; //no spot found yet
+    for (let tries = 0; tries <20; tries ++) {
+      let x = random(camwidth);
+      let y = random(camheight);
+      if (insidebodyframe(x,y)){
+        this.x = x;
+        this.y = y;
+      }
+    }
     do {
       this.x = Math.random() * 400; //random x values
       this.y = Math.random() * 400; //random y values     
