@@ -153,13 +153,14 @@ function sure(point) {
   return point && point.confidence > 0.2; //the joint probably exists and the model is 20 persent sure/certain
 }
 
+//rewriting insidebodyframe as it used to be tied to the eyes
 function insidebodyframe(x,y) {
-  let mx = floor(x * silscale); 
+  let mx = floor(x * silscale); //cam position then translates to mask position
   let my = floor(y*silscale);
   if (mx <0 || mx>=silhouette.width ||my>=silhouette.height){
-    return false; 
+    return false; //if it is off or outside the edge of the silhouette it means it is outside
   }
-  return silhouette.pixels[(my*silscale.width + mx)*4] >128;
+  return silhouette.pixels[(my*silscale.width + mx)*4] >128; //white means its inside
 }
 
 class Line {
