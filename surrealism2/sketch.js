@@ -196,15 +196,20 @@ class Line {
       if (insidebodyframe(x,y)){
         this.x = x;
         this.y = y;
+        this.prevX = x;
+        this.prevY = y;
+        this.alive = true;
+        break;
       }
     }
-    do {
-      this.x = Math.random() * 400; //random x values
-      this.y = Math.random() * 400; //random y values     
-    } while (!insidebodyframe(this.x,this.y)); //have it try again if it is outside the body
-    this.prevX= this.x; //trying to remember when x starts
-    this.prevY=this.y; //so it tries to remember where y starts
-  }
+
+  //   do {
+  //     this.x = Math.random() * 400; //random x values
+  //     this.y = Math.random() * 400; //random y values     
+  //   } while (!insidebodyframe(this.x,this.y)); //have it try again if it is outside the body
+  //   this.prevX= this.x; //trying to remember when x starts
+  //   this.prevY=this.y; //so it tries to remember where y starts
+  // }
 
   step() {
     let s = noise(this.x/noiseamount, this.y/noiseamount) * 715; //so the noise picks the direction
