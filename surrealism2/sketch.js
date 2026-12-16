@@ -20,11 +20,6 @@ let calibrating = false;
 
 
 
-function insidebodyframe(x,y) {
-  let tophead= sq((x-155) /90) + sq((y-eyevertical)/85)<1; // https://v1.p5js.org/reference/p5/sq/ inside the head
-  let midbody= sq(((x-155)/95)+ sq((y-300)/133))<1; // inside the middle of the body or torso
-  return tophead || midbody;
-}
 
 function setup(){
 
@@ -103,7 +98,8 @@ function drawAnimation() {
   pg.background(0, 0, 0);   
   pg.noStroke();   
   pg.fill(91,30,31); 
-  pg.ellipse(150,eyevertical,188,180); //head
+
+  
   pg.ellipse(150,280,201,240);  //midbody or torso
 
   backdrop.noStroke();
