@@ -156,6 +156,10 @@ function updatesilhouette() {
         shoulderw*0.9, shoulderw*1.1);
     }
   }
+  silhouette.stroke(249);
+  silhouette.strokeWeight(6);
+  for (let h of hands) for (let [a,b] of handpose.getConnections())
+    silhouette.line(h.keypoints[a].x*silscale, h.keypoints[a].y*silscale, h.keypoints[b].x*silscale, h.keypoints[b].y*silscale);
   silhouette.loadPixels(); //so i can read pixel colors quickly
 }
 
