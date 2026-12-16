@@ -54,20 +54,23 @@ const jointbones = [ //these are the pairs of joints/bones i need to connect lik
 //   handpose = ml5.handpose();// loading the hand model https://docs.ml5js.org/#/reference/handpose
 // }
 
-function setup(){
+async function setup(){
   let canvas = createCanvas(windowWidth, windowHeight, WEBGL);   
   canvas.parent('week5-sketch');   
   angleMode(DEGREES);            // for cos/sin in meltedeyeball    
   
+  bodypose = ml5.bodyPose(); //loading the model of the body https://docs.ml5js.org/#/reference/bodypose
+  handpose = ml5.handPose();//loading the model of the hands
+  await bodypose.ready;
+  await handpose.ready;
+
   // webcam stuff
   video = createCapture(VIDEO); //turn the wbcam on https://p5js.org/reference/p5/createCapture/
   video.size(camwidth, camheight); 
   video.hide(); // i want to hide the raw video so we end up just seeing the silhouette of the body and its lines 
 
   //ml5 reading/interpretin g the video
-  bodypose = ml5.bodypose(); //loading the model of the body https://docs.ml5js.org/#/reference/bodypose
   bodypose.detectStart(video, haveposes); //continuous detection for the above, trying to send over the results to haveposes https://editor.p5js.org/ml5/sketches/OukJYAJAb
-  handpose = ml5.handpose();//loading the model of the hands
   handpose.detectStart(video, havehands);//continuous detection for the above, trying to send over the results to havehands https://editor.p5js.org/ml5/sketches/OukJYAJAb
 
   pg = createGraphics(camwidth, camheight); 
