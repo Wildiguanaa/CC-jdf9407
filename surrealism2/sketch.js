@@ -165,15 +165,17 @@ function insidebodyframe(x,y) {
   return silhouette.pixels[(my*silscale.width + mx)*4] >128; //white means its inside
 }
 
+
+//direction of hands
 function updatehands() {
-  for (let i=0; i<2; i++) {
-    let targetx = 0;
+  for (let i=0; i<2; i++) { //only up to two hands unfortunately lol
+    let targetx = 0; //no hand means no drag of line movement
     let targety = 0;
-    if (hands[i]) {
-      let wrist = hands[i].keypoints[0];
-      let tip = hands[i].keypoints[8];
-      let v = createVector(tip.x - wrist.x, tip.y - wrist.y); 
-      v.normalize();
+    if (hands[i]) { //if there are hands detected
+      let wrist = hands[i].keypoints[0]; //point 0 = the wrist
+      let tip = hands[i].keypoints[8]; //point 8 = fingetip index finger
+      let v = createVector(tip.x - wrist.x, tip.y - wrist.y); //wrist to tip of finger
+      v.normalize(); //length 1 = direction only 
       targetx = v.x;
       targety = v.y;
     }
