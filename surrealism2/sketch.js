@@ -123,6 +123,16 @@ function updatesilhouette() {
           b.x *silscale, b.y*silscale);
       }
     }
+
+    //midbody/torso tryna make it a filled block (four corners shape thing)
+    let lh = pose.left_hip;
+    let rh = pose.right_hip;
+    if (sure(lh) && sure(rh)) {
+      silhouette.noStroke();
+      silhouette.beginShape();
+      silhouette.vertex(ls.x)
+    }
+
   }
 }
 class Line {
