@@ -83,6 +83,7 @@ function setup(){
     quadMap = pMapper.createQuadMap(camwidth, camheight);
 }
 
+
 //ml5 callbacks where called back automatically with the new results
 function haveposes(results) {
   poses = results; //saves the body poses
@@ -91,15 +92,13 @@ function havehands(results) {
   hands = results; //saves hands
 }
 
+
 function draw(){
-    background(0);   
+    background(0); 
+    updatesilhouette();  //try and recreate or redraw the picture of the body from each latest position or pose 
+    updatehands(); //same as above concept
     drawAnimation();               // paints onto pg   
-
-    // pg.ellipse(mouseX, mouseY, 80)
-
     quadMap.displayTexture(pg);
-    // image(pg, 0,0)
-
 }
 
 class Line {
