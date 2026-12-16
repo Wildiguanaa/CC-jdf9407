@@ -247,21 +247,15 @@ class Line {
       this.prevX = this.x; //keeping last x up to date
       this.prevY = this.y;//keeping last y up to date
     }
-
   }
 }
 
+
 function drawAnimation() {   
   pg.background(0, 0, 0);   
-  pg.noStroke();   
-  pg.fill(91,30,31); 
-
-  
-  pg.ellipse(150,280,201,240);  //midbody or torso
-
   backdrop.noStroke();
-  backdrop.fill(0,4);
-  backdrop.rect(0,0,400,400);
+  backdrop.fill(0,12);
+  backdrop.rect(0,0,camwidth,camheight);
   backdrop.stroke(255,120,120,220);
   backdrop.strokeWeight(1.2); //thicker strokeweight
   for (let s of lines) s.step();
