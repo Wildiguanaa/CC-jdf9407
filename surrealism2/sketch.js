@@ -59,10 +59,9 @@ async function setup(){
   canvas.parent('week5-sketch');   
   angleMode(DEGREES);            // for cos/sin in meltedeyeball    
   
-  bodypose = ml5.bodyPose(); //loading the model of the body https://docs.ml5js.org/#/reference/bodypose
-  handpose = ml5.handPose();//loading the model of the hands
-  await bodypose.ready;
-  await handpose.ready;
+  bodypose = await ml5.bodyPose(); //loading the model of the body https://docs.ml5js.org/#/reference/bodypose
+  handpose = await ml5.handPose();//loading the model of the hands
+
 
   // webcam stuff
   video = createCapture(VIDEO); //turn the wbcam on https://p5js.org/reference/p5/createCapture/
