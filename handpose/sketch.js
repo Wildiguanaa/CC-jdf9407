@@ -14,6 +14,6 @@ async function setup() { //this on,ly runs once
     for (let i=0; i<240; i++) {
         let x= randomGaussian(random([160,320,480]), 20);
         let y= randomGaussian(200,20);
-        dande.push({x, y, homeX: x, vx: 0, })
+        dande.push({x, y, homeX: x, vx: 0, homeY: y});
     }
 }
