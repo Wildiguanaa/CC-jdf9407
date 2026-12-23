@@ -13,7 +13,7 @@ async function setup() { //this on,ly runs once
 
     for (let i=0; i<240; i++) {
         let x= randomGaussian(random([160,320,480]), 20); // x is near a dandelion, randomgaussian means a random number thats typicallhy in the middle https://p5js.org/reference/p5/randomGaussian/
-        let y= randomGaussian(200,20);
-        dande.push({x, y, homeX: x, vx: 0, homeY: y});
+        let y= randomGaussian(200,20); //y near the dndelions top
+        dande.push({x, y, startX: x, vx: 0, startY: y}); //start x and y are for where the dandelions start out; vx is for how fast it goes sideways/horizontally
     }
 }
