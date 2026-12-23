@@ -9,7 +9,7 @@ async function setup() { //this on,ly runs once
     createCanvas(880, 880);
     video = createCapture(VIDEO); //turn on the camera
     video.size(880,880);
-    // video.hide();  //hide vid
+    video.hide();  //hide vid
 
     for (let i=0; i<240; i++) {
         let x= randomGaussian(random([160,320,480]), 20); // x is near a dandelion, randomgaussian means a random number thats typicallhy in the middle https://p5js.org/reference/p5/randomGaussian/
@@ -21,6 +21,7 @@ async function setup() { //this on,ly runs once
 }
 
 function draw() {
+    background(0);
     translate(width,0);
     scale(-1,1);
     image(video, 0,0,880, 880);
@@ -29,7 +30,7 @@ function draw() {
     for (let x of [160,320,480]) line(x,210,x,490);
     stroke("white");
     strokeWeight(8);
-    for (let d of dande) {
+    for (let s of dande) {
         point(s.x,s.y);
         for (let h of hands) {
             let f = h.index_finger_tip;
