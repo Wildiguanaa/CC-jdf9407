@@ -12,7 +12,7 @@ async function setup() { //this on,ly runs once
     video.hide(); 
 
     for (let i=0; i<240; i++) {
-        let x= randomGaussian(random([160,320,480]), 20);
+        let x= randomGaussian(random([160,320,480]), 20); // x is near a dandelion, randomgaussian means a random number thats typicallhy in the middle https://p5js.org/reference/p5/randomGaussian/
         let y= randomGaussian(200,20);
         dande.push({x, y, homeX: x, vx: 0, homeY: y});
     }
