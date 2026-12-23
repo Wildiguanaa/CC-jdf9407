@@ -1,5 +1,5 @@
 let video; 
-let handpose;
+let handPose;
 
 let hands=[]; //hands being identified by webcam
 let dande=[]; //fluff of the dandelion flowers/weeds
@@ -16,4 +16,6 @@ async function setup() { //this on,ly runs once
         let y= randomGaussian(200,20); //y near the dndelions top
         dande.push({x, y, startX: x, vx: 0, startY: y}); //start x and y are for where the dandelions start out; vx is for how fast it goes sideways/horizontally
     }
+    handPose = await ml5.handPose(); //loading the handpose model
+    handPose.detectStart(video, results => hands = results); //https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions for the arrow funciton just a shorter eay i found to write a function
 }
