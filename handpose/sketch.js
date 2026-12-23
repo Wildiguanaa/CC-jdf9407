@@ -33,8 +33,16 @@ function draw() {
         point(s.x,s.y);
         for (let h of hands) {
             let f = h.index_finger_tip;
-            if (dist(s.x,s.y,f.x,f.y));
-            
+            if (dist(s.x,s.y,f.x,f.y) <20) s.vx = random([-3,3]);
+
+
+        }
+        s.x += s.vx;
+        if (s.vx) s.y += random(-2,1);
+        if (s.x < 0 || s.x > width) {
+            s.x = s.startX;
+            s.y= s.startY;
+            s.vx = 0;
         }
     }
 }
