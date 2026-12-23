@@ -22,20 +22,21 @@ async function setup() { //this on,ly runs once
 
 function draw() { //draw loops foreverr
     background(0);
-    translate(width,0);
+    translate(width,0); //mirrror the visual
     scale(-1,1);
-    image(video, 0,0,880, 880);
-    stroke("blue");
+    image(video, 0,0,880, 880); //see yourself 
+    stroke("blue"); //color for the dandelion stems
     strokeWeight(3);
     for (let x of [160,320,480]) line(x,210,x,490);
-    stroke("white");
+    stroke("white"); //white dots dandelion fluff
     strokeWeight(8);
     for (let s of dande) {
         point(s.x,s.y);
         for (let h of hands) {
             let f = h.index_finger_tip;
-            if (dist(s.x,s.y,f.x,f.y) <20) s.sideways = random([-3,3]);
-
+            if (dist(s.x,s.y,f.x,f.y) <20) s.sideways = random([-3,3]); //was the dandelion touched; if so fly away from finger/s
+                s.sideways=(s.x - dande.x) *0.3; // fly away from the finger/s
+                s.sideways=(s.y - f.y) *0.3;
 
         }
         s.x += s.sideways;
