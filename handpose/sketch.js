@@ -17,5 +17,24 @@ async function setup() { //this on,ly runs once
         dande.push({x, y, startX: x, vx: 0, startY: y}); //start x and y are for where the dandelions start out; vx is for how fast it goes sideways/horizontally
     }
     handPose = await ml5.handPose(); //loading the handpose model
-    handPose.detectStart(video, results => hands = results); //https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions for the arrow funciton just a shorter eay i found to write a function
+    handPose.detectStart(video, results => hands = results); // to continuously keep finding hands https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions for the arrow funciton just a shorter eay i found to write a function
+}
+
+function draw() {
+    translate(width,0);
+    scale(-1,1);
+    image(video, 0,0,880, 880);
+    stroke("blue");
+    strokeWeight(3);
+    for (let x of [160,320,480]) line(x,210,x,490);
+    stroke("white");
+    strokeWeight(8);
+    for (let d of dande) {
+        point(s.x,s.y);
+        for (let h of hands) {
+            let f = h.index_finger_tip;
+            if (dist(s.x,s.y,f.x,f.y));
+            
+        }
+    }
 }
