@@ -10,4 +10,10 @@ async function setup() { //this on,ly runs once
     video = createCapture(VIDEO); //turn on the camera
     video.size(880,880);
     video.hide(); 
+
+    for (let i=0; i<240; i++) {
+        let x= randomGaussian(random([160,320,480]), 20);
+        let y= randomGaussian(200,20);
+        dande.push({x, y, homeX: x, vx: 0, })
+    }
 }
