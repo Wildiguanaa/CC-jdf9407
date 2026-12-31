@@ -80,6 +80,7 @@ function draw() {
         }
     }
     else if (buzzing) {
+        lanternbuzz.setLoop(false);
         lanternbuzz.stop();
         buzzing = false;
     }
