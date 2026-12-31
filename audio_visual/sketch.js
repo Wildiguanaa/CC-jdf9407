@@ -94,5 +94,8 @@ function drawglowing() {
     rect(0, 0, width, height);
 
     let glows = lerpColor(color(255, 144, 32), color(118, 190, 250), constrain(pitch/ 0.3, 0,1));
-    
+    glows.setAlpha(58);
+    fill(glows);
+    circle(lightx, lighty, 89 + level * 450);
+    circle(lightx, lighty, 44 + level * 224);
 }
