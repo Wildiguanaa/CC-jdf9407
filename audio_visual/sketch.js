@@ -61,6 +61,7 @@ function draw() {
     //lanterndrawing is background
     image(sketch,0,0,width,height);
 
+    //distance sting timing and volume
     //millis()= milliseconds since the sketch
     // let d = dist(mouseX,mouseY, lightx, lighty);
     let stung = millis() - stungtime <1455;
