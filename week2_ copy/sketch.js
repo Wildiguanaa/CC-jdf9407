@@ -2,9 +2,9 @@ let step = 0; //variable to track the current frame/step
 let points = []; //making n empty array to hold the dot points
 
 class point { //how the point is made
-  constructor(x,y) {
-    this.x=x;
-    this.y = y;
+  constructor(x,y) { //gets the two x y values
+    this.x=x; //saving the points x position
+    this.y = y;//saving the points y pos
   }
 }
 
