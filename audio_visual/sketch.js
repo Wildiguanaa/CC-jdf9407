@@ -114,7 +114,16 @@ function setVol(sound, v) {
 }
 
 function getPitch() {
-
+    let spec = fft.analyze();
+    let total = 0;
+    let weigh = 0;
+    for (let i=0; i < spec.length; i++){
+        let v = spec[1];
+        if (v<0) v= pow(9, v/18);
+        total += v;
+        weigh += v *i;
+    }
+    return weigh/ (total*spec.length) || 0;
 }
 
 function drawfly(x,y, stung){
