@@ -18,6 +18,10 @@ let pitch=0; //how high or llow the pitch of the sound is 0 is low pitched and v
 const lightx = 350; //where im trying to put the light in my drawing
 const lighty = 350;
 
+function load(loading, loc) { //https://www.w3schools.com/js/js_functions.asp loading recieves loadImage/loadSound and loc gets file location
+    function startLoading(works, fails); //https://www.w3schools.com/js/js_callback.asp works and fails are callbaxcks, a function which is handed to another function
+}
+    
 
 async function setup() {
     // some links i like for async: https://www.w3schools.com/js/js_async.asp 
