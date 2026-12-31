@@ -12,6 +12,9 @@ let fft; //measuring frequency of the pitch
 let readytostart = false; //files are loaded
 let starting = false; //clicking to start audio
 let stungtime = -80; //the sting noise happens 
+let leavelight = true; //fly leaving light before it gets stung again
+let level = 0;
+let pitch=0; //
 const lightx = 350; //where im trying to put the light in my drawing
 const lighty = 350;
 
