@@ -15,8 +15,8 @@ let stungtime = -80; //the sting noise happens
 let leavelight = true; //fly leaving light before it gets stung again
 let level = 0;//how loud the sound is currently 0= quiet 1= loud
 let pitch=0; //how high or llow the pitch of the sound is 0 is low pitched and vice versa
-const lightx = 350; //where im trying to put the light in my drawing
-const lighty = 350;
+const lightx = 375; //where im trying to put the light in my drawing
+const lighty = 395;
 
 function load(loading, loc) { //https://www.w3schools.com/js/js_functions.asp loading recieves loadImage/loadSound and loc gets file location
     function startLoading(works, fails) {//https://www.w3schools.com/js/js_callback.asp works and fails are callbaxcks, a function which is handed to another function
@@ -68,7 +68,7 @@ function draw() {
     //millis()= milliseconds since the sketch
     let d = dist(mouseX,mouseY, lightx, lighty);
     let stung = millis() - stungtime <1455; //millis = number of milliseconds since a sketch began running is returned https://p5js.org/reference/p5/millis/
-    let nearness = map(d, 455, 0, 0, 1, true);
+    let nearness = map(d, 300, 40, 0, 1, true);
     if (starting) setVol(lanternbuzz, stung ? 0 : nearness);
 
     // let nearness = map(dist(mouseX,mouseY, lightx, lighty), 500, 0,0, 1, true); //distance thats calculated between points https://p5js.org/reference/p5/dist/
@@ -88,7 +88,9 @@ function draw() {
     drawfly(mouseX + random(-7, 7)* level, mouseY + random(-7,7) * level, stung);
 
     fill(255);
-    if (!starting) text("click to begin", 15,25);
+    textAlign(CENTER);
+    textSize(20);
+    if (!starting) text("click to begin", width/2,25);
 }
 
 function drawglowing() {
@@ -99,8 +101,14 @@ function drawglowing() {
     let glows = lerpColor(color(255, 144, 32), color(118, 190, 250), constrain(pitch/ 0.3, 0,1));
     glows.setAlpha(58);
     fill(glows);
-    circle(lightx, lighty, 89 + level * 450);
-    circle(lightx, lighty, 44 + level * 224);
+
+    push();
+    rectMode(CENTER);
+    rect(lightx, lighty, 180 + level * 201, 375 + level * 295, 90);
+    rect(lightx, lighty, 100 + level * 102, 300 + level * 215, 45)
+    // circle(lightx, lighty, 89 + level * 450);
+    // circle(lightx, lighty, 44 + level * 224);
+    pop();
 }
 
 function mousePressed() {
@@ -112,8 +120,9 @@ function mousePressed() {
 }
 
 function setVol(sound, v) {
-    if (sound.setVolume) sound.setVolume(v);
-    else sound.amp(v);
+    // if (sound.setVolume) sound.setVolume(v);
+    sound.output.gain.value = v; //0= silent 1 = fullest
+    // else sound.amp(v);
 }
 
 function getPitch() {
