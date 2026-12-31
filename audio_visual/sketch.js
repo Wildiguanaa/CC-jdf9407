@@ -107,7 +107,7 @@ function draw() {
     fill(255);
     textAlign(CENTER);
     textSize(20);
-    if (!starting) text("click to begin", width/2,25);
+    if (!starting) text("click to begin (might need to click more than once)", width/2,25);
 
     // text("volume: " + nearness.toFixed(2) + "  level: " + level.toFixed(2), width / 2, height - 20);
 }
