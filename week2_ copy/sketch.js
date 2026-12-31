@@ -1,4 +1,5 @@
 let step = 0; //variable to track the current frame/step
+let points = []; //
 
 function setup() {
   createCanvas(600, 600); // width = 600, height = 600
