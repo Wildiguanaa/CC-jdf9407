@@ -89,5 +89,10 @@ function draw() {
 }
 
 function drawglowing() {
+    noStroke();
+    fill(0, 188 - level * 190);
+    rect(0, 0, width, height);
+
+    let glows = lerpColor(color(255, 144, 32), color(118, 190, 250), constrain(pitch/ 0.3, 0,1));
     
 }
