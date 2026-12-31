@@ -173,6 +173,10 @@ step = step+1; // next step on each click
   if (step>4) { // After step 4 which is the 5th frame, reset page back to step 0
 
     step=0; // Loop back to frame 1 after 5 clicks
+}
 points.push(new point(mouseX, mouseY)); //adding new points where the mouse is
 }
+
+function keyPressed() {
+  points.pop();
 }
