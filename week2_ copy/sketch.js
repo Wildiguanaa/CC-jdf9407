@@ -161,6 +161,10 @@ function draw() {
     circle(0, 0, 30);
     pop();
   }
+
+  for (let p of points) {//go thru every point in the array
+    p.display(); //drawing the point
+  }
 }
 
 // just one mousepressed function
