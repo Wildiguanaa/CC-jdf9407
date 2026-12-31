@@ -68,7 +68,7 @@ function draw() {
     // let nearness = map(d, 455, 0, 0, 1, true);
     // if (starting) setVol(lanternbuzz, stung ? 0 : nearness);
 
-    let nearness = map(dist(mouseX,mouseY, lightx, lighty), 500, 0,0, 1, true);
+    let nearness = map(dist(mouseX,mouseY, lightx, lighty), 500, 0,0, 1, true); //distance thats calculated between points https://p5js.org/reference/p5/dist/
     if (starting) lanternbuzz.setVolume(stung ? 0: nearness);
 
     //the fly getting zapped if it touches the light, then it leaves
