@@ -79,4 +79,15 @@ function draw() {
 
     level = lerp(level, constrain(amp.getLevel() *4,0,1),0.3); //lerp = finding the number between two other numbers with specificity https://p5js.org/reference/p5/lerp/ and constrain https://p5js.org/reference/p5/constrain/ bounds a number between a max and min value 
     // get level = to retrieve the current amp value of the sound/audio https://p5js.org/reference/p5.Amplitude/getLevel/
+    pitch = lerp(pitch, getPitch(), 0.2);
+
+    drawglowing();
+    drawfly(mouseX + random(-7, 7)* level, mouseY + random(-7,7) * level, stung);
+
+    fill(255);
+    if (!starting) text("click to begin", 15,25);
+}
+
+function drawglowing() {
+    
 }
