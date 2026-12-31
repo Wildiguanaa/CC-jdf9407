@@ -23,6 +23,8 @@ function load(loading, loc) { //https://www.w3schools.com/js/js_functions.asp lo
         //when p5 file is ready it calls on works and vice versa for fails
     loading(loc, works, fails);
     }
+
+    return new Promise(startLoading); //a promise means the future end result
 }
     
 
