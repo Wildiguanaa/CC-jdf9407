@@ -118,7 +118,7 @@ function getPitch() {
     let total = 0;
     let weigh = 0;
     for (let i=0; i < spec.length; i++){
-        let v = spec[1];
+        let v = spec[i];
         if (v<0) v= pow(9, v/18);
         total += v;
         weigh += v *i;
