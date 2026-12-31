@@ -80,8 +80,9 @@ function draw() {
         }
     }
     else if (buzzing) {
-        lanternbuzz.setLoop(false);
-        lanternbuzz.stop();
+        // lanternbuzz.setLoop(false);
+        console.log("not on light")
+        lanternbuzz.pause();
         buzzing = false;
     }
     // let nearness = map(dist(mouseX,mouseY, lightx, lighty), 500, 0,0, 1, true); //distance thats calculated between points https://p5js.org/reference/p5/dist/
