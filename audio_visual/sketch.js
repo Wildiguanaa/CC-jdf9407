@@ -64,7 +64,7 @@ function draw() {
     //distance sting timing and volume
     //millis()= milliseconds since the sketch
     // let d = dist(mouseX,mouseY, lightx, lighty);
-    let stung = millis() - stungtime <1455;
+    let stung = millis() - stungtime <1455; //millis = number of milliseconds since a sketch began running is returned https://p5js.org/reference/p5/millis/
     // let nearness = map(d, 455, 0, 0, 1, true);
     // if (starting) setVol(lanternbuzz, stung ? 0 : nearness);
 
@@ -77,5 +77,5 @@ function draw() {
         stungtime = millis();
     }
 
-    level = lerp(level, constrain(amp.getLevel() *4,0,1),0.3);
+    level = lerp(level, constrain(amp.getLevel() *4,0,1),0.3); //lerp = finding the number between two other numbers with specificity https://p5js.org/reference/p5/lerp/ and constrain https://p5js.org/reference/p5/constrain/ bounds a number between a max and min value
 }
