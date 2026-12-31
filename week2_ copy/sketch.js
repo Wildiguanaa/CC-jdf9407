@@ -1,5 +1,12 @@
 let step = 0; //variable to track the current frame/step
-let points = []; //
+let points = []; //making n empty array to hold the dot points
+
+class point { //how the point is made
+  constructor(x,y) {
+    this.x=x;
+    this.y = y;
+  }
+}
 
 function setup() {
   createCanvas(600, 600); // width = 600, height = 600
