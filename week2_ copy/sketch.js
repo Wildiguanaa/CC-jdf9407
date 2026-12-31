@@ -8,6 +8,10 @@ class point { //how the point is made
   }
 }
 
+display() { //what draws the point
+  push(); //saving the current settings for drawing
+}
+
 function setup() {
   createCanvas(600, 600); // width = 600, height = 600
   
