@@ -73,7 +73,7 @@ function draw() {
 
     //the fly getting zapped if it touches the light, then it leaves
     if (starting && d < 40 && !stung) { //&& = logical and which means returning true if both things are true https://www.w3schools.com/js/js_logical.asp
-        leavelight.play(); //play means beginning the sound file https://p5js.org/reference/p5.SoundFile/play/
+        bugsting.play(); //play means beginning the sound file https://p5js.org/reference/p5.SoundFile/play/
         stungtime = millis();
     }
 
