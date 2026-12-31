@@ -105,5 +105,12 @@ function mousePressed() {
     userStartAudio();
     lanternbuzz.loop();
     starting = true;
-    
+
 }
+
+function setVol(sound, v) {
+    if (sound.setVolume) sound.setVolume(v);
+    else sound.amp(v);
+}
+
+
