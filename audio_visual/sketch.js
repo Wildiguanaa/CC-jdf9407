@@ -33,10 +33,13 @@ async function setup() {
     createCanvas(750,750);
     noCursor(); //gets rid of cursor because im having a fly replace it 
     
+    // sketch= await load(loadImage, "media/lantern.png"); //for load image and sound: https://p5js.org/reference/p5/async_await/
+    // lanternbuzz= await load(loadSound, "media/buzzinglightsound.wav");
+    // bugsting= await load(loadSound, "media/bugzap.wav");
 
-    sketch= await load(loadImage, "media/lantern.png"); //for load image and sound: https://p5js.org/reference/p5/async_await/
-    lanternbuzz= await load(loadSound, "media/buzzinglightsound.wav");
-    bugsting= await load(loadSound, "media/bugzap.wav");
+    sketch= await loadImage ("media/lantern.png"); //for load image and sound: https://p5js.org/reference/p5/async_await/
+    lanternbuzz= await loadSound ("media/buzzinglightsound.wav");
+    bugsting= await loadSound ("media/bugzap.wav");
 
     //measuring amplitude while using pr.amplitude https://p5js.org/reference/p5.sound/p5.Amplitude/
     amp = new p5.Amplitude(); 
