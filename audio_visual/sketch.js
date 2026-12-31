@@ -13,8 +13,8 @@ let readytostart = false; //files are loaded
 let starting = false; //clicking to start audio
 let stungtime = -80; //the sting noise happens 
 let leavelight = true; //fly leaving light before it gets stung again
-let level = 0;
-let pitch=0; //
+let level = 0;//how loud the sound is currently 0= quiet 1= loud
+let pitch=0; //how high or llow the pitch of the sound is 0 is low pitched and vice versa
 const lightx = 350; //where im trying to put the light in my drawing
 const lighty = 350;
 
