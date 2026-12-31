@@ -68,9 +68,20 @@ function draw() {
     //millis()= milliseconds since the sketch
     let d = dist(mouseX,mouseY, lightx, lighty);
     let stung = millis() - stungtime <1455; //millis = number of milliseconds since a sketch began running is returned https://p5js.org/reference/p5/millis/
-    let nearness = map(d, 300, 40, 0, 1, true);
-    if (starting) setVol(lanternbuzz, stung ? 0 : nearness);
+    // let nearness = map(d, 300, 40, 0, 1, true);
+    // if (starting) setVol(lanternbuzz, stung ? 0 : nearness);
 
+    let onlight = abs(mouseX - lightx) <85 && abs(mouseY - lighty) <188;
+    if (starting && onlight && !stung) {
+        if(!buzzing) {
+            lanternbuzz.loop();
+            buzzing = true;
+        }
+    }
+    else if (buzzing) {
+        lanternbuzz.stop();
+        buzzing = false;
+    }
     // let nearness = map(dist(mouseX,mouseY, lightx, lighty), 500, 0,0, 1, true); //distance thats calculated between points https://p5js.org/reference/p5/dist/
     // if (starting) lanternbuzz.setVolume(stung ? 0: nearness); //? is th e ternary operator= id else https://www.w3schools.com/js/js_if_ternary.asp
 
@@ -123,7 +134,8 @@ function mousePressed() {
 
 function setVol(sound, v) {
     // if (sound.setVolume) sound.setVolume(v);
-    sound.output.gain.value = v; //0= silent 1 = fullest
+    // sound.output.gain.value = v; //0= silent 1 = fullest
+    sound.amp(v*v);
     // else sound.amp(v);
 }
 
