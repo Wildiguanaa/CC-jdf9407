@@ -77,4 +77,5 @@ function draw() {
         stungtime = millis();
     }
 
+    level = lerp(level, constrain(amp.getLevel() *4,0,1),0.3);
 }
