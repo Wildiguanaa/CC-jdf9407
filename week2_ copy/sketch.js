@@ -10,6 +10,9 @@ class point { //how the point is made
 
 display() { //what draws the point
   push(); //saving the current settings for drawing
+  fill("orange");//coloring the points
+  circle(this.x, this.y, 22); //drawing the thing /point 22 pixels in width
+  pop(); //restoring drawings original settings
 }
 
 function setup() {
