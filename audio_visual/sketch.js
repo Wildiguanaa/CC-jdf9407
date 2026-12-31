@@ -48,6 +48,9 @@ async function setup() {
     // fft.setInput(lanternbuzz);
     lanternbuzz.connect(fft);
 
+    leavelight.connect(amp);
+    leavelight.connect(fft);
+
     readytostart = true; //this comes before my draw function
 
 }
