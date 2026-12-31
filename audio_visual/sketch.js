@@ -126,9 +126,10 @@ function drawglowing() {
 }
 
 function mousePressed() {
-    if (!readytostart || starting) return;
+    // if (!readytostart || starting) return;
+    if (!readytostart) return;
     userStartAudio();
-    lanternbuzz.loop();
+    // lanternbuzz.loop();
     starting = true;
 
 }
