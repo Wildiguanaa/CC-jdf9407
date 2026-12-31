@@ -68,8 +68,8 @@ function draw() {
     let nearness = map(d, 455, 0, 0, 1, true);
     if (starting) setVol(lanternbuzz, stung ? 0 : nearness);
 
-    let nearness = map(dist(mouseX,mouseY, lightx, lighty), 500, 0,0, 1, true); //distance thats calculated between points https://p5js.org/reference/p5/dist/
-    if (starting) lanternbuzz.setVolume(stung ? 0: nearness); //? is th e ternary operator= id else https://www.w3schools.com/js/js_if_ternary.asp
+    // let nearness = map(dist(mouseX,mouseY, lightx, lighty), 500, 0,0, 1, true); //distance thats calculated between points https://p5js.org/reference/p5/dist/
+    // if (starting) lanternbuzz.setVolume(stung ? 0: nearness); //? is th e ternary operator= id else https://www.w3schools.com/js/js_if_ternary.asp
 
     //the fly getting zapped if it touches the light, then it leaves
     if (starting && d < 40 && !stung) { //&& = logical and which means returning true if both things are true https://www.w3schools.com/js/js_logical.asp
