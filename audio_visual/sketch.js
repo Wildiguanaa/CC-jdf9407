@@ -92,7 +92,7 @@ function draw() {
         stungtime = millis();
     }
 
-    level = lerp(level, constrain(amp.getLevel() *4,0,1),0.3); //lerp = finding the number between two other numbers with specificity https://p5js.org/reference/p5/lerp/ and constrain https://p5js.org/reference/p5/constrain/ bounds a number between a max and min value 
+    level = lerp(level, constrain(amp.getLevel() *4,0,1),0.08); //lerp = finding the number between two other numbers with specificity https://p5js.org/reference/p5/lerp/ and constrain https://p5js.org/reference/p5/constrain/ bounds a number between a max and min value 
     // get level = to retrieve the current amp value of the sound/audio https://p5js.org/reference/p5.Amplitude/getLevel/
     pitch = lerp(pitch, getPitch(), 0.2);
 
@@ -104,7 +104,7 @@ function draw() {
     textSize(20);
     if (!starting) text("click to begin", width/2,25);
 
-    text("volume: " + nearness.toFixed(2) + "  level: " + level.toFixed(2), width / 2, height - 20);
+    // text("volume: " + nearness.toFixed(2) + "  level: " + level.toFixed(2), width / 2, height - 20);
 }
 
 function drawglowing() {
@@ -134,12 +134,12 @@ function mousePressed() {
 
 }
 
-function setVol(sound, v) {
-    // if (sound.setVolume) sound.setVolume(v);
-    // sound.output.gain.value = v; //0= silent 1 = fullest
-    sound.amp(v*v);
-    // else sound.amp(v);
-}
+// function setVol(sound, v) {
+//     // if (sound.setVolume) sound.setVolume(v);
+//     // sound.output.gain.value = v; //0= silent 1 = fullest
+//     sound.amp(v*v);
+//     // else sound.amp(v);
+// }
 
 function getPitch() {
     let spec = fft.analyze();
