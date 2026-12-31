@@ -8,6 +8,7 @@ let lanternbuzz; //buzzing sound
 let bugsting; //sting noise
 let amp; //how loud the noise is (measures it)
 let fft; //measuring frequency of the pitch
+let buzzing = false;
 
 let readytostart = false; //files are loaded
 let starting = false; //clicking to start audio
