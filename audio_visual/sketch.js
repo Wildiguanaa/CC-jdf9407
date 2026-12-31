@@ -56,15 +56,24 @@ async function setup() {
 }
 
 function draw() {
-
-    if(readytostart) return;
+    // background(50);
+    if(!readytostart) return;
     //lanterndrawing is background
     image(sketch,0,0,width,height);
 
     //millis()= milliseconds since the sketch
+    // let d = dist(mouseX,mouseY, lightx, lighty);
     let stung = millis() - stungtime <1455;
+    // let nearness = map(d, 455, 0, 0, 1, true);
+    // if (starting) setVol(lanternbuzz, stung ? 0 : nearness);
 
     let nearness = map(dist(mouseX,mouseY, lightx, lighty), 500, 0,0, 1, true);
     if (starting) lanternbuzz.setVolume(stung ? 0: nearness);
+
+    //the fly getting zapped if it touches the light, then it leaves
+    if (starting && d < 40 && !stung) {
+        leavelight.play();
+        stungtime = millis();
+    }
 
 }
