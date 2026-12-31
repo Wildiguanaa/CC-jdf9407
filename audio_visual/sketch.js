@@ -24,7 +24,7 @@ function load(loading, loc) { //https://www.w3schools.com/js/js_functions.asp lo
     loading(loc, works, fails);
     }
 
-    return new Promise(startLoading); //a promise means the future end result
+    return new Promise(startLoading); //a promise means the future end result of an async action; it'll be executed when ready
 }
     
 
