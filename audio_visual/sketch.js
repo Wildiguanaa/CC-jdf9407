@@ -129,7 +129,7 @@ function getPitch() {
 function drawfly(x,y, stung){
     noStroke();
     fill(220,230, 255, 155);
-    ellipse(x, y-8 + sin(frameCount * 1.4)* 10 * levelm 45, 15);
+    ellipse(x, y-8 + sin(frameCount * 1.4)* 10 * level 45, 15);
     fill("yellow");
     if (stung) fill("orange");
     ellipse(x,y, 13, 25); 
