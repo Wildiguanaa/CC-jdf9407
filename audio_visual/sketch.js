@@ -99,3 +99,11 @@ function drawglowing() {
     circle(lightx, lighty, 89 + level * 450);
     circle(lightx, lighty, 44 + level * 224);
 }
+
+function mousePressed() {
+    if (!readytostart || starting) return;
+    userStartAudio();
+    lanternbuzz.loop();
+    starting = true;
+    
+}
